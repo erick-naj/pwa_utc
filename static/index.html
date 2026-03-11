@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="description" content="Aplicación PWA de tareas con sincronización offline">
+    <title>TaskSync PWA</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 TaskSync PWA</h1>
+            <div class="status-bar">
+                <span id="online-status" class="status online">🟢 Online</span>
+                <span id="sync-status" class="sync-info">✓ Sincronizado</span>
+            </div>
+        </header>
+
+        <div class="notification-banner" id="notification-banner">
+            <p>¡Habilita las notificaciones para recibir recordatorios!</p>
+            <button id="enable-notifications">Habilitar</button>
+            <button id="dismiss-banner">✕</button>
+        </div>
+
+        <div class="add-task-container">
+            <input 
+                type="text" 
+                id="task-input" 
+                placeholder="Agregar nueva tarea..." 
+                autocomplete="off"
+            >
+            <button id="add-task-btn">Agregar</button>
+        </div>
+
+        <div class="task-stats">
+            <span id="total-tasks">Total: 0</span>
+            <span id="pending-tasks">Pendientes: 0</span>
+            <span id="completed-tasks">Completadas: 0</span>
+        </div>
+
+        <div id="tasks-list" class="tasks-list">
+            <!-- Las tareas se cargarán aquí dinámicamente -->
+        </div>
+
+        <div class="empty-state" id="empty-state">
+            <p>📋 No hay tareas aún</p>
+            <p class="empty-subtitle">¡Agrega tu primera tarea arriba!</p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
